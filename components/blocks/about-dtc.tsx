@@ -94,10 +94,10 @@ export function AboutDtc() {
 
         <Link
           ref={ctaRef}
-          href="#contact"
+          href="/about"
           className="inline-flex items-center justify-center mt-8 px-6 py-3 rounded-full bg-foreground text-background text-lg tracking-tight font-medium transition-opacity hover:opacity-80"
         >
-          More about us
+          About Us
         </Link>
       </div>
     </section>

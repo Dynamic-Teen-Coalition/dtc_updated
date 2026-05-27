@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useOverlay } from "@/lib/overlay-context";
+import { usePathname } from "next/navigation";
 
 const sections = [
   { id: "hero", label: "Home" },
@@ -14,19 +15,32 @@ const sections = [
 ];
 
 const menuItems = [
-  { label: "Home", href: "#" },
-  { label: "Research", href: "#research" },
-  { label: "Mission", href: "#mission" },
-  { label: "Impact", href: "#impact" },
-  { label: "Join", href: "#join" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Our Work", href: "/work" },
+  { label: "Contact", href: "/contact" },
 ];
 
+function getActiveLabelFromPathname(pathname: string): string {
+  if (pathname === "/about") return "About Us";
+  if (pathname === "/work") return "Our Work";
+  if (pathname === "/contact") return "Contact";
+  return "Home";
+}
+
 export function HeaderDtc() {
-  const [activeSection, setActiveSection] = useState("Home");
+  const pathname = usePathname();
+  const isHomepage = pathname === "/";
+
+  const [scrollActiveSection, setScrollActiveSection] = useState("Home");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const { isOverlayOpen } = useOverlay();
+
+  // Derive active label: on homepage use scroll tracking, elsewhere use pathname
+  const activeSection = isHomepage
+    ? scrollActiveSection
+    : getActiveLabelFromPathname(pathname);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 640);
@@ -36,12 +50,14 @@ export function HeaderDtc() {
   }, []);
 
   useEffect(() => {
+    if (!isHomepage) return;
+
     const handleScroll = () => {
       const scrollPosition = window.scrollY + window.innerHeight / 3;
       
       const isNearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 100;
       if (isNearBottom) {
-        setActiveSection("Contact");
+        setScrollActiveSection("Contact");
         return;
       }
 
@@ -53,20 +69,20 @@ export function HeaderDtc() {
         if (element) {
           const { offsetTop } = element as HTMLElement;
           if (scrollPosition >= offsetTop) {
-            setActiveSection(section.label);
+            setScrollActiveSection(section.label);
             return;
           }
         }
       }
       if (sections[0]) {
-        setActiveSection(sections[0].label);
+        setScrollActiveSection(sections[0].label);
       }
     };
 
     window.addEventListener("scroll", handleScroll);
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHomepage]);
 
   return (
     <AnimatePresence>
@@ -145,13 +161,10 @@ export function HeaderDtc() {
                           >
                             <a
                               href={item.href}
-                              onClick={() => {
-                                setIsMenuOpen(false);
-                                setActiveSection(item.label);
-                              }}
+                              onClick={() => setIsMenuOpen(false)}
                               className={`block py-1.5 text-lg font-medium transition-colors hover:text-white ${
-                                activeSection === item.label 
-                                  ? "text-white underline underline-offset-4" 
+                                activeSection === item.label
+                                  ? "text-white underline underline-offset-4"
                                   : "text-white/60"
                               }`}
                             >

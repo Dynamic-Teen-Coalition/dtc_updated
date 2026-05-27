@@ -10,11 +10,10 @@ const socialLinks = [
 ];
 
 const navLinks = [
-  { label: "Home", href: "#" },
-  { label: "Research", href: "#research" },
-  { label: "Mission", href: "#mission" },
-  { label: "Impact", href: "#impact" },
-  { label: "Join", href: "#join" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Our Work", href: "/work" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const footerLinks = [
@@ -35,7 +34,7 @@ export function FooterDtc() {
 
         <div className="mt-10">
           <Link
-            href="#join"
+            href="/contact"
             className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded-full bg-background text-foreground hover:bg-background/90 transition-colors"
           >
             Join the Lab

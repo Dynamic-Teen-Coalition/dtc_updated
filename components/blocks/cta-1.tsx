@@ -7,7 +7,6 @@ import {
   useTransform,
   MotionValue,
 } from "motion/react";
-import { useState } from "react";
 
 const backgroundCards = [
   {
@@ -128,8 +127,25 @@ function BackgroundCard({
   );
 }
 
-export default function CTA1() {
-  const [username, setUsername] = useState("");
+export interface Cta1Props {
+  headingLine1?: string;
+  headingLine2?: string;
+  description?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+export default function CTA1({
+  headingLine1 = "Ready to change",
+  headingLine2 = "the rules?",
+  description = "Join a community of high schoolers doing serious digital policy research. We pay our researchers. We mean it.",
+  primaryLabel = "Join the Lab",
+  primaryHref = "/contact",
+  secondaryLabel = "Read our research",
+  secondaryHref = "/work",
+}: Cta1Props) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -143,11 +159,6 @@ export default function CTA1() {
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
     mouseX.set(x);
     mouseY.set(y);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log("Username submitted:", username);
   };
 
   return (
@@ -172,86 +183,56 @@ export default function CTA1() {
       <div className="relative z-10 max-w-[1400px] mx-auto w-full">
         <div className="max-w-4xl mx-auto text-center">
           {/* Heading */}
-          <motion.h1
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] mb-4 sm:mb-6"
+          <motion.h2
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-4 sm:mb-6 text-neutral-900 dark:text-white tracking-tight"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <span className="text-neutral-900 dark:text-white font-medium tracking-tight">
-              Why settle for
-            </span>
-            <br />
-            <span className="text-neutral-900 dark:text-white font-medium tracking-tight">
-              algorithm chaos?
-            </span>
-          </motion.h1>
+            {headingLine1}
+            {headingLine2 && (
+              <>
+                <br />
+                {headingLine2}
+              </>
+            )}
+          </motion.h2>
 
           {/* Description */}
           <motion.p
-            className="text-base sm:text-lg md:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed mb-8 sm:mb-10 md:mb-12 max-w-xl mx-auto"
+            className="text-base sm:text-lg md:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed mb-8 sm:mb-10 max-w-xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Join the platform where creators connect authentically. Build your
-            community without the algorithm chaos.
+            {description}
           </motion.p>
 
-          {/* Input Form */}
-          <motion.form
-            onSubmit={handleSubmit}
-            className="max-w-lg mx-auto mb-6 sm:mb-8"
+          {/* CTA buttons */}
+          <motion.div
+            className="flex flex-col sm:flex-row items-center justify-center gap-3"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-0 sm:relative">
-              {/* Input Container */}
-              <div className="relative flex items-center bg-white dark:bg-neutral-900 rounded-full border border-neutral-300 dark:border-neutral-700 shadow-lg overflow-visible sm:overflow-hidden flex-1">
-                {/* URL Prefix */}
-                <div className="hidden sm:flex items-center pl-6 text-neutral-400 dark:text-neutral-500 text-base md:text-lg">
-                  spark.social/
-                </div>
-
-                {/* Input Field */}
-                <input
-                  type="text"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="yourname"
-                  className="flex-1 px-4 sm:px-0 py-4 bg-transparent text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 text-base md:text-lg outline-none"
-                  aria-label="Enter your username"
-                />
-              </div>
-
-              {/* Sign Up Button */}
-              <button
-                type="submit"
-                className="cursor-pointer relative rounded-full bg-linear-to-r from-purple-500 via-pink-500 to-orange-500 font-medium text-sm sm:text-base hover:shadow-lg transition-all duration-200 whitespace-nowrap p-0.5 sm:absolute sm:right-1.5 sm:top-1/2 sm:-translate-y-1/2"
-              >
-                <span className="flex items-center justify-center w-full h-full rounded-full bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white px-6 py-2.5">
-                  Claim Profile
-                </span>
-              </button>
-            </div>
-          </motion.form>
-
-          {/* Login Link */}
-          <motion.p
-            className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-          >
-            Already have an account?{" "}
             <a
-              href="#"
-              className="text-neutral-900 dark:text-white font-medium hover:underline transition-all duration-200"
+              href={primaryHref}
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-sm font-semibold hover:opacity-85 transition-opacity w-full sm:w-auto"
             >
-              Log in
+              {primaryLabel}
             </a>
-          </motion.p>
+            {secondaryLabel && secondaryHref && (
+              <a
+                href={secondaryHref}
+                className="inline-flex items-center justify-center px-8 py-3.5 rounded-full border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-sm font-medium hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors w-full sm:w-auto"
+              >
+                {secondaryLabel}
+              </a>
+            )}
+          </motion.div>
         </div>
       </div>
     </section>

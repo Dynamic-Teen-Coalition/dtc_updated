@@ -2,55 +2,54 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Box, Orbit, Workflow, Circle, ArrowRight } from "lucide-react";
+import { Search, Landmark, GraduationCap, Users, ArrowRight } from "lucide-react";
 
-const vehicles = [
+const audiences = [
   {
-    title: "Peer-Reviewed Research",
-    desc: "A pilot study on how social media restrictions disproportionately isolate LGBTQ+ youth—currently under peer review at The Social Science Journal (Taylor & Francis).",
+    title: "Researcher or journalist",
+    desc: "Want to use our restriction database, cite our work, or collaborate on a study? Email us and we'll respond within a week. Our data is built to be used.",
     blob: "rgba(56,189,248,0.85)",
-    arrow: "group-hover:bg-sky-400",
+    href: "mailto:hello@dtcpolicylab.org",
   },
   {
-    title: "Global Teen Restriction Database",
-    desc: "The world's first systematic map of age-based internet restrictions, categorized by country and platform—built entirely by teen researchers.",
+    title: "Policymaker or institutional partner",
+    desc: "We engage with governance bodies, digital rights organisations, and academic institutions. We're happy to brief, collaborate, or provide evidence for specific policy processes.",
     blob: "rgba(168,139,250,0.85)",
-    arrow: "group-hover:bg-violet-400",
+    href: "mailto:hello@dtcpolicylab.org",
   },
   {
-    title: "Formal Governance Frameworks",
-    desc: "Proprietary structural models—the Twisted Pair Legitimacy Theorem and Lemma C (Ghost Authority)—to diagnose when policies operate without legitimate oversight.",
-    blob: "rgba(251,191,36,0.85)",
-    arrow: "group-hover:bg-amber-400",
-  },
-  {
-    title: "UN Website Ageism Audit",
-    desc: "An opportunity-mapping database identifying every structural barrier that prevents youth from accessing and participating in global governance institutions.",
+    title: "Teenager who wants to do this work",
+    desc: "We pay our researchers. If you're a high schooler interested in digital policy research — not a summer programme, not a certificate — join our community and see what we're building.",
     blob: "rgba(52,211,153,0.85)",
-    arrow: "group-hover:bg-emerald-400",
+    href: "https://discord.gg/dtcpolicylab",
+  },
+  {
+    title: "Digital rights or civil society",
+    desc: "Working on platform governance, youth rights, or internet freedom? We're actively looking for partners who want evidence behind their advocacy. Let's talk.",
+    blob: "rgba(251,191,36,0.85)",
+    href: "mailto:hello@dtcpolicylab.org",
   },
 ];
 
-const icons = [Box, Orbit, Workflow, Circle];
+const icons = [Search, Landmark, GraduationCap, Users];
 
 export default function Features6() {
   return (
-    <section className="w-full min-h-screen flex items-start py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-neutral-950">
+    <section className="w-full py-12 sm:py-16 px-6 sm:px-8 lg:px-12 bg-background">
       <div className="max-w-[1400px] mx-auto w-full">
         <motion.h2
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.3 }}
-          className="text-3xl sm:text-4xl md:text-5xl font-medium text-neutral-900 dark:text-white tracking-tight leading-[1.15] max-w-3xl"
+          className="text-3xl sm:text-4xl md:text-5xl font-medium text-foreground tracking-tight leading-[1.15] max-w-3xl mb-10 sm:mb-14"
         >
-          Research tools built for
-          <br className="hidden sm:block" /> every stage of the policy pipeline
+          Who should reach out?
         </motion.h2>
 
-        <div className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {vehicles.map((v, i) => (
-            <Card key={i} vehicle={v} index={i} Icon={icons[i]} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {audiences.map((v, i) => (
+            <Card key={i} audience={v} index={i} Icon={icons[i]} />
           ))}
         </div>
       </div>
@@ -58,19 +57,19 @@ export default function Features6() {
   );
 }
 
-type Vehicle = (typeof vehicles)[number];
+type Audience = (typeof audiences)[number];
 
 function Card({
-  vehicle,
+  audience,
   index,
   Icon,
 }: {
-  vehicle: Vehicle;
+  audience: Audience;
   index: number;
   Icon: (typeof icons)[number];
 }) {
   const [hovered, setHovered] = useState(false);
-  const words = vehicle.desc.split(" ");
+  const words = audience.desc.split(" ");
 
   return (
     <motion.div
@@ -88,7 +87,7 @@ function Card({
         transition={{ duration: 0.3, ease: "easeOut" }}
         className="absolute left-1/2 -bottom-24 w-64 h-64 rounded-full pointer-events-none blur-md"
         style={{
-          background: `radial-gradient(circle, ${vehicle.blob} 0%, rgba(255,255,255,0) 70%)`,
+          background: `radial-gradient(circle, ${audience.blob} 0%, rgba(255,255,255,0) 70%)`,
           x: "-50%",
         }}
       />
@@ -118,26 +117,33 @@ function Card({
       </p>
 
       <div className="relative mt-auto flex items-center justify-between pt-8">
-        <span className="text-base sm:text-lg text-neutral-900 dark:text-white">
-          {vehicle.title}
+        <span className="text-base sm:text-lg text-foreground">
+          {audience.title}
         </span>
-        <motion.span
-          initial={false}
-          animate={{
-            backgroundColor: hovered ? vehicle.blob : "rgb(229 229 229)",
-            color: hovered ? "#ffffff" : "rgb(64 64 64)",
-          }}
-          transition={{ duration: 0.3 }}
-          className="w-10 h-10 rounded-full flex items-center justify-center dark:bg-neutral-800 dark:text-neutral-300"
+        <a
+          href={audience.href}
+          target={audience.href.startsWith("http") ? "_blank" : undefined}
+          rel={audience.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          aria-label={`Contact us — ${audience.title}`}
         >
           <motion.span
-            animate={{ x: hovered ? 2 : 0 }}
+            initial={false}
+            animate={{
+              backgroundColor: hovered ? audience.blob : "rgb(229 229 229)",
+              color: hovered ? "#ffffff" : "rgb(64 64 64)",
+            }}
             transition={{ duration: 0.3 }}
-            className="inline-flex"
+            className="w-10 h-10 rounded-full flex items-center justify-center dark:bg-neutral-800 dark:text-neutral-300"
           >
-            <ArrowRight className="w-4 h-4" />
+            <motion.span
+              animate={{ x: hovered ? 2 : 0 }}
+              transition={{ duration: 0.3 }}
+              className="inline-flex"
+            >
+              <ArrowRight className="w-4 h-4" />
+            </motion.span>
           </motion.span>
-        </motion.span>
+        </a>
       </div>
     </motion.div>
   );
